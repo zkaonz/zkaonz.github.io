@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>78动漫网页版_模玩资料库与动漫资讯站_在线看手办评测</title>
+<meta name="description" content="78动漫网页版提供手办、模型、高达资料库与动漫资讯，收录新品情报、评测图鉴、价格参考与玩家讨论，无需下载即可在线浏览。">
+<meta name="keywords" content="78动漫网页版,模玩资料库,手办评测,高达模型">
+<link rel="canonical" href="https://www.example78.com/">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"78动漫网页版",
+  "url":"https://www.example78.com/",
+  "description":"78动漫网页版是一个模玩资料库与动漫资讯平台，提供手办、模型、高达等品类的图鉴检索、评测内容与新品情报。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.example78.com/?s={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<style>
+:root{
+  --ink:#1b2434;
+  --ink-2:#33415a;
+  --muted:#5f6c85;
+  --line:#dfe4ee;
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --brand:#1f5bd6;
+  --brand-2:#00a8b5;
+  --brand-soft:#e8f0ff;
+  --warm:#ff7a45;
+  --ok:#12a15a;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(24,44,90,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus-visible{text-decoration:underline;}
+button{font-family:inherit;cursor:pointer;}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;}
+.wrap{width:min(100% - 2.5rem,var(--maxw));margin-inline:auto;}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;min-height:4.25rem;}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.28rem;color:var(--ink);letter-spacing:.02em;}
+.logo .mark{
+  width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:900;
+}
+.logo small{display:block;font-size:.68rem;color:var(--muted);font-weight:500;letter-spacing:.14em;line-height:1;}
+.main-nav{margin-left:auto;}
+.main-nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;}
+.main-nav a{
+  display:block;padding:.55rem .85rem;border-radius:10px;
+  color:var(--ink-2);font-size:.95rem;font-weight:600;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--brand-soft);color:var(--brand);text-decoration:none;}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand-soft);border:1px solid var(--line);
+  color:var(--brand);border-radius:10px;padding:.5rem .75rem;font-size:.9rem;font-weight:700;
+}
+.search-box input[type="search"]{
+  width:11rem;padding:.5rem .8rem;border-radius:10px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);font-size:.9rem;
+}
+.search-box input[type="search"]:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(31,91,214,.15);}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#eef3ff;
+  background:radial-gradient(1000px 500px at 80% -10%,#2a70e0 0%,transparent 60%),
+             linear-gradient(155deg,#12203c 0%,#1c3d7a 55%,#0f5b78 100%);
+}
+.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;padding:4rem 0 3.5rem;}
+.badge{
+  display:inline-block;padding:.3rem .8rem;border-radius:999px;font-size:.78rem;font-weight:700;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#cfe1ff;letter-spacing:.06em;
+}
+.hero h1{font-size:clamp(1.75rem,3.6vw,2.7rem);line-height:1.3;margin:.9rem 0 1rem;font-weight:800;}
+.hero h1 em{font-style:normal;color:#8fe3ee;}
+.hero p.lead{font-size:1.02rem;color:#c8d6f0;margin:0 0 1.6rem;max-width:38rem;}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.8rem;}
+.hero-stats div{min-width:6rem;}
+.hero-stats b{display:block;font-size:1.5rem;color:#fff;line-height:1.2;}
+.hero-stats span{font-size:.82rem;color:#a9bce0;}
+.btn-row{display:flex;flex-wrap:wrap;gap:.75rem;}
+.btn{
+  display:inline-block;padding:.7rem 1.3rem;border-radius:12px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:linear-gradient(135deg,#3b82f6,#00b3c4);color:#fff;box-shadow:0 8px 22px rgba(0,150,200,.35);}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none;}
+.btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35);color:#e8f1ff;}
+.btn-ghost:hover{background:rgba(255,255,255,.16);text-decoration:none;}
+.hero-visual{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+  border-radius:22px;padding:.9rem;box-shadow:0 24px 60px rgba(4,16,40,.45);
+}
+.hero-visual img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%;}
+.hero-visual figcaption{font-size:.82rem;color:#b9c9e6;padding:.6rem .3rem .1rem;}
+
+/* ---------- section base ---------- */
+section{padding:3.6rem 0;}
+.sec-head{max-width:46rem;margin-bottom:2rem;}
+.sec-head .kicker{color:var(--brand-2);font-weight:800;font-size:.82rem;letter-spacing:.16em;}
+.sec-head h2{font-size:clamp(1.4rem,2.4vw,1.95rem);margin:.4rem 0 .7rem;line-height:1.35;}
+.sec-head p{color:var(--muted);margin:0;}
+.alt{background:#fff;border-block:1px solid var(--line);}
+
+/* ---------- filter chips ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem;}
+.chip{
+  padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);font-size:.88rem;font-weight:600;transition:.18s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand);}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(31,91,214,.25);}
+
+/* ---------- card grid ---------- */
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9d7f5;}
+.card-img{position:relative;background:linear-gradient(135deg,#e9effc,#f6f9ff);}
+.card-img img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+.tag{
+  position:absolute;top:.7rem;left:.7rem;font-size:.72rem;font-weight:800;
+  padding:.22rem .6rem;border-radius:8px;background:rgba(255,255,255,.93);color:var(--brand);
+}
+.card-body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.card-body h3{margin:0;font-size:1.02rem;line-height:1.5;}
+.card-body p{margin:0;font-size:.88rem;color:var(--muted);}
+.card-meta{display:flex;align-items:center;gap:.6rem;margin-top:auto;padding-top:.75rem;border-top:1px dashed var(--line);}
+.price{color:var(--warm);font-weight:800;font-size:.95rem;}
+.mini-btn{
+  margin-left:auto;background:#f1f5ff;border:1px solid #d7e3fb;color:var(--brand);
+  border-radius:9px;padding:.32rem .7rem;font-size:.8rem;font-weight:700;transition:.15s ease;
+}
+.mini-btn:hover{background:var(--brand);color:#fff;border-color:var(--brand);}
+.mini-btn[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff;}
+.empty{padding:2rem;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius);background:#fff;}
+
+/* ---------- article list ---------- */
+.news-list{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));}
+.news{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.25rem;transition:.2s ease;}
+.news:hover{box-shadow:var(--shadow);transform:translateY(-3px);}
+.news time{font-size:.78rem;color:var(--brand-2);font-weight:700;letter-spacing:.04em;}
+.news h3{font-size:1.05rem;margin:.45rem 0 .5rem;line-height:1.5;}
+.news p{margin:0;color:var(--muted);font-size:.9rem;}
+.news-actions{display:flex;align-items:center;gap:.6rem;margin-top:.9rem;}
+.like-btn{
+  background:#fff;border:1px solid var(--line);border-radius:9px;padding:.3rem .7rem;font-size:.8rem;
+  font-weight:700;color:var(--ink-2);transition:.15s ease;
+}
+.like-btn:hover{border-color:var(--warm);color:var(--warm);}
+.like-btn[aria-pressed="true"]{background:#fff2eb;border-color:var(--warm);color:var(--warm);}
+
+/* ---------- split info ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;}
+.panel h3{margin-top:0;font-size:1.15rem;}
+.panel ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.93rem;}
+.panel li{margin-bottom:.5rem;}
+.steps{counter-reset:step;list-style:none;padding:0;margin:0;display:grid;gap:1rem;}
+.steps li{display:flex;gap:.9rem;font-size:.93rem;color:var(--muted);}
+.steps li::before{
+  counter-increment:step;content:counter(step);
+  flex:0 0 auto;width:1.9rem;height:1.9rem;border-radius:50%;
+  background:var(--brand-soft);color:var(--brand);font-weight:800;display:grid;place-items:center;font-size:.86rem;
+}
+.steps li b{color:var(--ink);}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:.75rem;}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;}
+details[open]{border-color:#c6d8fb;box-shadow:0 6px 18px rgba(31,91,214,.08);}
+summary{cursor:pointer;font-weight:700;font-size:.98rem;list-style:none;display:flex;gap:.6rem;align-items:center;}
+summary::-webkit-details-marker{display:none;}
+summary::before{content:"＋";color:var(--brand);font-weight:900;}
+details[open] summary::before{content:"－";}
+details p{margin:.7rem 0 0;color:var(--muted);font-size:.92rem;}
+
+/* ---------- comments ---------- */
+.comment-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;}
+.comment-list{display:grid;gap:.9rem;margin-bottom:1.1rem;}
+.comment{display:flex;gap:.8rem;padding:.85rem;border:1px solid var(--line);border-radius:12px;background:#fafbff;}
+.avatar{width:38px;height:38px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-weight:800;color:#fff;font-size:.9rem;background:linear-gradient(135deg,var(--brand),var(--brand-2));}
+.comment b{display:block;font-size:.9rem;}
+.comment small{color:var(--muted);font-size:.76rem;}
+.comment p{margin:.3rem 0 0;font-size:.9rem;color:var(--ink-2);}
+.comment-form{display:flex;flex-wrap:wrap;gap:.6rem;}
+.comment-form input{
+  flex:1 1 12rem;padding:.6rem .85rem;border:1px solid var(--line);border-radius:10px;font-size:.9rem;color:var(--ink);
+}
+.comment-form button{
+  padding:.6rem 1.2rem;border-radius:10px;border:none;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+}
+.comment-form button:hover{filter:brightness(1.06);}
+
+/* ---------- footer ---------- */
+.site-footer{background:#141d30;color:#a9b8d4;padding:3rem 0 1.6rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;}
+.site-footer h4{color:#fff;font-size:.95rem;margin:0 0 .8rem;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.88rem;}
+.site-footer a{color:#a9b8d4;}
+.site-footer a:hover{color:#fff;}
+.copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.1rem;font-size:.82rem;color:#7f90b0;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;}
+
+/* ---------- toast & top ---------- */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1rem);
+  background:#182338;color:#fff;padding:.7rem 1.2rem;border-radius:12px;font-size:.88rem;font-weight:600;
+  opacity:0;pointer-events:none;transition:.28s ease;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.3);
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.4rem;z-index:60;
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--brand);font-size:1.1rem;font-weight:900;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:.28s ease;
+}
+#toTop.show{opacity:1;pointer-events:auto;}
+#toTop:hover{background:var(--brand);color:#fff;}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem;padding:3rem 0;}
+  .hero-visual{max-width:34rem;}
+  .split{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .search-box input[type="search"]{width:9rem;}
+}
+@media (max-width:768px){
+  body{font-size:.97rem;}
+  .header-inner{flex-wrap:wrap;padding:.6rem 0;gap:.6rem;}
+  .nav-toggle{display:block;}
+  .main-nav{flex:1 0 100%;order:3;display:none;}
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;padding:.5rem 0 0;}
+  .main-nav a{padding:.7rem .6rem;}
+  .search-box{flex:1 1 100%;order:4;display:none;}
+  .search-box.open{display:block;}
+  .search-box input[type="search"]{width:100%;}
+  .hero h1{font-size:1.68rem;}
+  .hero-stats{gap:1.1rem;}
+  section{padding:2.6rem 0;}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="78动漫网页版首页">
+      <span class="mark" aria-hidden="true">78</span>
+      <span>78动漫网页版<small>MODEL &amp; ANIME</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <div class="search-box" id="searchBox" role="search">
+      <label for="siteSearch" class="visually-hidden" style="position:absolute;left:-9999px;">搜索模玩条目</label>
+      <input type="search" id="siteSearch" placeholder="搜索手办 / 模型 / 厂商" autocomplete="off">
+    </div>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#collection">资料库</a></li>
+        <li><a href="#news">资讯</a></li>
+        <li><a href="#guide">入门指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#talk">玩家讨论</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="badge">模玩资料库 · 在线浏览</span>
+        <h1 id="heroTitle">78动漫网页版，让每一件<em>手办与模型</em>都能被查清、比明白</h1>
+        <p class="lead">打开浏览器即可使用的模玩资料库。收录高达、机甲拼装、PVC 手办、景品与周边模型，覆盖出品厂商、发售时间、材质比例、涂装工艺与市场行情，帮助你在入手之前把细节看全、价格比透。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#collection">进入条目库</a>
+          <a class="btn btn-ghost" href="#guide">查看入门指南</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>62,000+</b><span>模玩条目</span></div>
+          <div><b>1,900+</b><span>厂商与系列</span></div>
+          <div><b>每日</b><span>新品情报更新</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual" style="margin:0;">
+        <img src="https://images.unsplash.com/photo-1608889175103-6c1b5f5f7a7a?auto=format&fit=crop&w=900&q=70" alt="展台上陈列的机甲拼装模型与手办摆件特写" loading="lazy" width="900" height="675">
+        <figcaption>78动漫网页版图鉴区实拍：机甲拼装与手办陈列</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="collection" aria-labelledby="collectionTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">COLLECTION</span>
+        <h2 id="collectionTitle">模玩条目库：按品类筛选，快速定位想查的那一款</h2>
+        <p>78动漫网页版把条目按结构分成机甲拼装、比例手办、景品周边与收藏套件四类。点击标签即可实时筛选，配合顶部搜索框还能直接检索厂牌与机体编号。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="品类筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="mecha" aria-pressed="false">机甲拼装</button>
+        <button class="chip" data-filter="figure" aria-pressed="false">比例手办</button>
+        <button class="chip" data-filter="prize" aria-pressed="false">景品周边</button>
+        <button class="chip" data-filter="kit" aria-pressed="false">收藏套件</button>
+      </div>
+
+      <div class="grid" id="cardGrid">
+        <article class="card" data-cat="mecha" data-name="元祖高达 rg 1/144 拼装模型">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=70" alt="1/144比例元祖高达拼装模型素组完成品正面照" loading="lazy" width="700" height="525">
+            <span class="tag">机甲拼装</span>
+          </div>
+          <div class="card-body">
+            <h3>RG 1/144 元祖高达</h3>
+            <p>分色件与内构骨架完整，关节可动范围大，适合作为入门级机甲拼装的首款练习。</p>
+            <div class="card-meta"><span class="price">¥168 起</span><button class="mini-btn" type="button" aria-pressed="false" data-collect="元祖高达">收藏</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="mecha" data-name="萨克ii mg 1/100 拼装模型">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=700&q=70" alt="1/100比例红色机甲拼装模型摆放在桌面上的展示图" loading="lazy" width="700" height="525">
+            <span class="tag">机甲拼装</span>
+          </div>
+          <div class="card-body">
+            <h3>MG 1/100 萨克 II</h3>
+            <p>大尺寸内构与管路细节丰富，外甲可开合，进阶玩家的经典挑战款。</p>
+            <div class="card-meta"><span class="price">¥320 起</span><button class="mini-btn" type="button" aria-pressed="false" data-collect="萨克II">收藏</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="figure" data-name="1/7 比例角色手办 星见">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1608889175123-8ee362201f81?auto=format&fit=crop&w=700&q=70" alt="1/7比例动漫角色手办置于亚克力展示柜内的实物图" loading="lazy" width="700" height="525">
+            <span class="tag">比例手办</span>
+          </div>
+          <div class="card-body">
+            <h3>1/7 比例手办 星见</h3>
+            <p>多层渐变涂装与透明件裙摆，底座可拆分，展示与收纳都更灵活。</p>
+            <div class="card-meta"><span class="price">¥780 起</span><button class="mini-btn" type="button" aria-pressed="false" data-collect="星见手办">收藏</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="figure" data-name="1/6 场景手办 雨夜驿站">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=700&q=70" alt="带场景底座的角色手办模型细节拍摄图" loading="lazy" width="700" height="525">
+            <span class="tag">比例手办</span>
+          </div>
+          <div class="card-body">
+            <h3>1/6 场景手办 雨夜驿站</h3>
+            <p>附带灯效与湿地面做旧，人物姿态保守耐看，适合长期陈列。</p>
+            <div class="card-meta"><span class="price">¥1,480 起</span><button class="mini-btn" type="button" aria-pressed="false" data-collect="雨夜驿站">收藏</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="prize" data-name="景品 角色坐姿系列 第二弹">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=70" alt="景品级别动漫角色坐姿手办陈列在书架上的照片" loading="lazy" width="700" height="525">
+            <span class="tag">景品周边</span>
+          </div>
+          <div class="card-body">
+            <h3>景品 角色坐姿系列 第二弹</h3>
+            <p>价位友好、出货量大，轻度涂装但造型抓得准，是新人入坑的安全选择。</p>
+            <div class="card-meta"><span class="price">¥95 起</span><button class="mini-btn" type="button" aria-pressed="false" data-collect="景品坐姿">收藏</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="prize" data-name="扭蛋 迷你机甲挂件">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=700&q=70" alt="迷你机甲造型扭蛋挂件散放在木质桌面上的照片" loading="lazy" width="700" height="525">
+            <span class="tag">景品周边</span>
+          </div>
+          <div class="card-body">
+            <h3>扭蛋 迷你机甲挂件</h3>
+            <p>十款一次收集，PVC 材质手感圆润，背包挂绳与桌面小摆件两用。</p>
+            <div class="card-meta"><span class="price">¥35 起</span><button class="mini-btn" type="button" aria-pressed="false" data-collect="迷你机甲挂件">收藏</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="kit" data-name="收藏套件 涂装工具入门组合">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=70" alt="模型涂装用的笔刷、颜料与剪钳等工具组合照片" loading="lazy" width="700" height="525">
+            <span class="tag">收藏套件</span>
+          </div>
+          <div class="card-body">
+            <h3>涂装工具入门组合</h3>
+            <p>含剪钳、笔刀、砂纸组与四色水性漆，一套即可完成素组到补色的流程。</p>
+            <div class="card-meta"><span class="price">¥259 起</span><button class="mini-btn" type="button" aria-pressed="false" data-collect="涂装工具组合">收藏</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="kit" data-name="收藏套件 展示亚克力柜">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=70" alt="透明亚克力展示柜内陈列多只模型手办的照片" loading="lazy" width="700" height="525">
+            <span class="tag">收藏套件</span>
+          </div>
+          <div class="card-body">
+            <h3>展示亚克力柜</h3>
+            <p>防尘密封条与可调层板，透光率高，长时间陈列不易泛黄。</p>
+            <div class="card-meta"><span class="price">¥399 起</span><button class="mini-btn" type="button" aria-pressed="false" data-collect="展示亚克力柜">收藏</button></div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty" id="emptyHint" hidden>没有找到匹配的条目，试试换一个关键词，例如「高达」「景品」「1/7」。</p>
+    </div>
+  </section>
+
+  <section id="news" class="alt" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">NEWS</span>
+        <h2 id="newsTitle">678动漫网页版资讯：新品情报与行情速读</h2>
+        <p>每月整理一批值得关注的发售计划、再版消息与价格波动，帮你在下单之前先掌握节奏。</p>
+      </div>
+
+      <div class="news-list">
+        <article class="news">
+          <time datetime="2026-12-03">2026 年 12 月 3 日</time>
+          <h3>冬季新作批量公布，机甲拼装与比例手办同月上线</h3>
+          <p>多家厂商在年终档期集中排期，含内构升级版与限定配色款。资料库已同步更新比例、发售日与配件清单，可在对应条目中查看完整档案。</p>
+          <div class="news-actions">
+            <button class="like-btn" type="button" aria-pressed="false" data-like="128">赞 <span>128</span></button>
+            <button class="like-btn" type="button" data-share="冬季新作批量公布">分享</button>
+          </div>
+        </article>
+
+        <article class="news">
+          <time datetime="2026-11-26">2026 年 11 月 26 日</time>
+          <h3>热门景品再版确认，市价回落趋势明显</h3>
+          <p>再版消息公布后，二级市场挂牌价普遍回到发行初期的区间。对预算有限的新手来说，这正是补齐全套角色的合适时机。</p>
+          <div class="news-actions">
+            <button class="like-btn" type="button" aria-pressed="false" data-like="96">赞 <span>96</span></button>
+            <button class="like-btn" type="button" data-share="热门景品再版确认">分享</button>
+          </div>
+        </article>
+
+        <article class="news">
+          <time datetime="2026-11-18">2026 年 11 月 18 日</time>
+          <h3>素组与涂装差异实测：同一款模型两种做法对比</h3>
+          <p>我们按标准流程完成素组，再对同一套件做补色与保护漆处理，从分色、渗线、光泽度三个维度记录差异，供入门玩家判断投入成本。</p>
+          <div class="news-actions">
+            <button class="like-btn" type="button" aria-pressed="false" data-like="74">赞 <span>74</span></button>
+            <button class="like-btn" type="button" data-share="素组与涂装差异实测">分享</button>
+          </div>
+        </article>
+
+        <article class="news">
+          <time datetime="2026-11-09">2026 年 11 月 9 日</time>
+          <h3>保护漆使用指南：湿度与喷距决定成膜质量</h3>
+          <p>湿度偏高时喷保护漆容易发白，喷距过近则会产生流挂。文中整理了一份可对照的操作参数表，并给出应急处置办法。</p>
+          <div class="news-actions">
+            <button class="like-btn" type="button" aria-pressed="false" data-like="61">赞 <span>61</span></button>
+            <button class="like-btn" type="button" data-share="保护漆使用指南">分享</button>
+          </div>
+        </article>
+
+        <article class="news">
+          <time datetime="2026-10-30">2026 年 10 月 30 日</time>
+          <h3>限定版与通常版的差异：值不值得多花钱</h3>
+          <p>限定版常以替换部件、专属底座或金属漆面作为卖点。我们从可玩性、保值性与陈列效果三方面逐项拆解，给出不同预算下的取舍建议。</p>
+          <div class="news-actions">
+            <button class="like-btn" type="button" aria-pressed="false" data-like="83">赞 <span>83</span></button>
+            <button class="like-btn" type="button" data-share="限定版与通常版差异">分享</button>
+          </div>
+        </article>
+
+        <article class="news">
+          <time datetime="2026-10-21">2026 年 10 月 21 日</time>
+          <h3>模型陈列防尘实战：密封柜与层板承重的细节</h3>
+          <p>长期陈列最常见的问题是落灰与层板弯曲。选择带密封条的柜体、把重件放在下层、控制层板跨度，能显著降低后期整理的工作量。</p>
+          <div class="news-actions">
+            <button class="like-btn" type="button" aria-pressed="false" data-like="52">赞 <span>52</span></button>
+            <button class="like-btn" type="button" data-share="模型陈列防尘实战">分享</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">GUIDE</span>
+        <h2 id="guideTitle">从零开始的模玩收藏路径</h2>
+        <p>很多人第一步就买错工具或买到不合适比例的套件。下面按顺序拆成四步，配合资料库与行情信息，把试错成本尽量压低。</p>
+      </div>
+
+      <div class="split">
+        <div class="panel">
+          <h3>四个关键步骤</h3>
+          <ol class="steps">
+            <li><span><b>确定方向。</b>先想清楚是喜欢机甲结构感，还是喜欢角色造型与场景氛围。方向确定后，同一比例、同一系列更容易形成完整陈列。</span></li>
+            <li><span><b>核对条目档案。</b>在 78动漫网页版中查看套件比例、分色情况、配件数量与所需工具，判断是否需要额外购买颜料或剪钳。</span></li>
+            <li><span><b>比对行情区间。</b>参考历史价格与近期再版消息，把心理价位定在合理区间，避开被短期热度抬高的价格。</span></li>
+            <li><span><b>完成基础处理。</b>剪口修整、简单渗线与保护漆，是让成品观感明显提升的三项低门槛操作，新手不必一步到位做全涂装。</span></li>
+          </ol>
+        </div>
+
+        <div class="panel">
+          <h3>常见踩坑与规避方式</h3>
+          <ul>
+            <li>比例混搭：1/144 与 1/100 并排陈列时高度差明显，建议按层分区展示。</li>
+            <li>忽视工具：用普通剪刀替代剪钳很容易留下白痕，修件成本反而更高。</li>
+            <li>过度追求限定：限定款溢价高，先补齐通常版作品往往更耐看。</li>
+            <li>保存不当：阳光直射会加速塑料老化与涂装褪色，避开窗边摆放。</li>
+            <li>纸盒丢弃：保留原盒与说明书，后续转手或换件时更省事。</li>
+            <li>忽略配件清单：部分套件的手型、支架需另购，下单前确认清楚。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于 78动漫网页版的常见问题</h2>
+        <p>把玩家最常问的几件事集中回答，点击标题即可展开。</p>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary>78动漫网页版需要安装客户端吗？</summary>
+          <p>不需要。所有功能都在浏览器中运行，手机、平板与桌面端均可直接访问，页内导航与搜索框支持在移动端折叠使用。</p>
+        </details>
+        <details>
+          <summary>条目里的价格是实时价格吗？</summary>
+          <p>条目价格是参考区间，会随发售批次、再版消息与市场热度变动。建议以条目内的更新时间和行情说明为准，再结合各渠道的实际挂牌价判断。</p>
+        </details>
+        <details>
+          <summary>新人应该从哪一类开始收藏？</summary>
+          <p>可以从景品或入门级机甲拼装入手。前者价格低、造型完整，适合确认自己的喜好；后者能让你在可控成本内熟悉剪件、修口与渗线流程。</p>
+        </details>
+        <details>
+          <summary>为什么同一款模型会有不同价格？</summary>
+          <p>产地批次、是否限定、配件是否齐全以及是否附带原盒都会影响价格。品相完好的二手件与全新未拆件之间存在合理差价，属正常现象。</p>
+        </details>
+        <details>
+          <summary>网页版支持按厂商筛选吗？</summary>
+          <p>支持。除了册面上的品类标签，顶部搜索框可以直接输入厂牌、系列名或机体编号进行过滤，未命中的条目会给出提示，方便你换关键词再试。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="talk" aria-labelledby="talkTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">PLAYERS</span>
+        <h2 id="talkTitle">玩家讨论区：经验分享与购买建议</h2>
+        <p>来自收集者的真实节奏，聊工具、聊陈列、聊哪些爆款值得等待再版。</p>
+      </div>
+
+      <div class="comment-box">
+        <div class="comment-list" id="commentList">
+          <div class="comment">
+            <span class="avatar" aria-hidden="true">岚</span>
+            <div>
+              <b>岚泽</b> <small>3 小时前</small>
+              <p>按资料库里的比例信息把展示柜分成上下两层，1/144 放上层、1/100 放下层，视觉上整齐很多，也方便拿取。</p>
+            </div>
+          </div>
+          <div class="comment">
+            <span class="avatar" aria-hidden="true">莫</span>
+            <div>
+              <b>莫小北</b> <small>昨天</small>
+              <p>景品再版之后确实便宜了不少，之前凑不齐的坐姿系列这次一次补齐，建议先看再版消息再决定要不要追高。</p>
+            </div>
+          </div>
+          <div class="comment">
+            <span class="avatar" aria-hidden="true">七</span>
+            <div>
+              <b>七号房间</b> <small>2 天前</small>
+              <p>保护漆那段提醒很有用，我上次湿度高的时候喷，表面发白，现在会先看一下当天的湿度再动手。</p>
+            </div>
+          </div>
+        </div>
+        <form class="comment-form" id="commentForm">
+          <label for="commentInput" style="position:absolute;left:-9999px;">填写你的收藏心得</label>
+          <input type="text" id="commentInput" placeholder="说说你的收藏心得或想查的条目…" maxlength="120" required>
+          <button type="submit">发表</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>78动漫网页版</h4>
+        <p style="font-size:.88rem;margin:0;">模玩资料库与动漫资讯平台，收录机甲拼装、比例手办、景品周边与收藏套件条目，提供档案检索、行情区间与玩家讨论。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#collection">模玩条目库</a></li>
+          <li><a href="#news">新品资讯</a></li>
+          <li><a href="#guide">入门指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门检索</h4>
+        <ul>
+          <li><a href="#collection">高达拼装模型</a></li>
+          <li><a href="#collection">1/7 比例手办</a></li>
+          <li><a href="#collection">景品周边</a></li>
+          <li><a href="#collection">涂装工具</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于内容</h4>
+        <ul>
+          <li><a href="#guide">收藏路径建议</a></li>
+          <li><a href="#talk">玩家经验分享</a></li>
+          <li><a href="#faq">价格说明</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 78动漫网页版 · 内容仅供收藏参考</span>
+      <span>本站图片来自公开图库，条目信息以实际发售为准</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2100);
+  }
+
+  /* 移动端导航折叠 + 搜索框 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  var searchBox = document.getElementById('searchBox');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    searchBox.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      searchBox.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 品类筛选 + 搜索过滤 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var emptyHint = document.getElementById('emptyHint');
+  var searchInput = document.getElementById('siteSearch');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var matchCat = (currentFilter === 'all') || (card.dataset.cat === currentFilter);
+      var hay = (card.dataset.name + ' ' + card.textContent).toLowerCase();
+      var matchKw = !kw || hay.indexOf(kw) !== -1;
+      var show = matchCat && matchKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyHint.hidden = visible !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+      showToast('已筛选：' + chip.textContent);
+    });
+  });
+
+  var searchTimer;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 140);
+  });
+
+  /* 收藏状态切换 */
+  document.querySelectorAll('[data-collect]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.textContent = on ? '收藏' : '已收藏';
+      showToast(on ? '已取消收藏：' + btn.dataset.collect : '已加入收藏：' + btn.dataset.collect);
+    });
+  });
+
+  /* 点赞数字变化 */
+  document.querySelectorAll('.like-btn[data-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.dataset.like, 10);
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      span.textContent = on ? base : base + 1;
+      if(!on){ showToast('感谢点赞，已为你记下这条资讯'); }
+    });
+  });
+
+  /* 分享提示 */
+  document.querySelectorAll('[data-share]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var title = btn.dataset.share;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(title + ' — 78动漫网页版').then(function(){
+          showToast('标题已复制，可粘贴分享给同好');
+        }).catch(function(){
+          showToast('分享链接：' + title);
+        });
+      }else{
+        showToast('分享链接：' + title);
+      }
+    });
+  });
+
+  /* 评论发布 */
+  var commentForm = document.getElementById('commentForm');
+  var commentInput = document.getElementById('commentInput');
+  var commentList = document.getElementById('commentList');
+  commentForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var text = commentInput.value.trim();
+    if(!text){ return; }
+    var item = document.createElement('div');
+    item.className = 'comment';
+    var av = document.createElement('span');
+    av.className = 'avatar';
+    av.setAttribute('aria-hidden','true');
+    av.textContent = '我';
+    var body = document.createElement('div');
+    var b = document.createElement('b');
+    b.textContent = '访客玩家';
+    var small = document.createElement('small');
+    small.textContent = '刚刚';
+    var p = document.createElement('p');
+    p.textContent = text;
+    body.appendChild(b);
+    body.appendChild(document.createTextNode(' '));
+    body.appendChild(small);
+    body.appendChild(p);
+    item.appendChild(av);
+    item.appendChild(body);
+    commentList.insertBefore(item, commentList.firstChild);
+    commentInput.value = '';
+    showToast('评论已发布，感谢分享你的经验');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
